@@ -1,0 +1,47 @@
+### Use with the "REST Client" extension in VS Code (click "Send Request").
+### After running CREATE, copy the returned "id" into the variable below.
+@baseUrl = http://localhost:3000
+@id = PASTE_TASK_ID_HERE
+
+### 1. CREATE: POST /api/tasks  (201 Created)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish REST API assignment",
+  "description": "Build all five endpoints",
+  "dueDate": "2026-12-20T17:00:00.000Z"
+}
+
+### 1b. CREATE with missing title  (400 Bad Request)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{ "description": "No title here" }
+
+### 2. READ ALL: GET /api/tasks  (200 OK)
+GET {{baseUrl}}/api/tasks
+
+### 2b. READ ALL, completed only  (200 OK)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 3. READ ONE: GET /api/tasks/:id  (200 OK, or 404 if not found)
+GET {{baseUrl}}/api/tasks/{{id}}
+
+### 3b. READ ONE, id that does not exist  (404 Not Found)
+GET {{baseUrl}}/api/tasks/64b7f0f2a1b2c3d4e5f60718
+
+### 4. UPDATE: PATCH /api/tasks/:id  (200 OK)
+PATCH {{baseUrl}}/api/tasks/{{id}}
+Content-Type: application/json
+
+{ "isCompleted": true }
+
+### 4b. UPDATE: PUT /api/tasks/:id  (200 OK)
+PUT {{baseUrl}}/api/tasks/{{id}}
+Content-Type: application/json
+
+{ "title": "Finish REST API assignment (edited)", "description": "Updated", "isCompleted": false }
+
+### 5. DELETE: DELETE /api/tasks/:id  (204 No Content)
+DELETE {{baseUrl}}/api/tasks/{{id}}
